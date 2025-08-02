@@ -17,33 +17,8 @@ model User {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
 
-  organizedTournaments Tournament[] @relation("TournamentOrganizer")
-
   @@index([role])
   @@map("users")
 }
 
-model Tournament {
-  id                    String    @id @default(cuid()) @map("id")
-  name                  String    @map("name")
-  location              String    @map("location")
-  venue                 String?   @map("venue")
-  startDate             DateTime  @map("start_date")
-  endDate               DateTime  @map("end_date")
-  status                String    @default("DRAFT") @map("status") @db.Char(10)
-  registrationStartDate DateTime? @map("registration_start_date")
-  registrationEndDate   DateTime? @map("registration_end_date")
-  registrationFee       Int?      @map("registration_fee")
-  description           String?   @map("description")
-  rules                 String?   @map("rules")
-  contact               String?   @map("contact") // Contact person/email
-  organizerId           String    @map("organizer_id")
-  organizer             User      @relation("TournamentOrganizer", fields: [organizerId], references: [id])
 
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
-
-  @@index([status])
-  @@index([startDate])
-  @@map("tournaments")
-}

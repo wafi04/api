@@ -1,5 +1,6 @@
-import { prismaService } from "../lib/prisma";
-import { Register } from "../types/auth";
+import { HTTPException } from "hono/http-exception";
+import { prismaService } from "../../lib/prisma";
+import { Register } from "../../types/auth";
 
 export class UserService {
   async findByUsername(username: string): Promise<UserResponse | null> {
@@ -17,12 +18,12 @@ export class UserService {
       });
 
       if (!user) {
-        throw new Error("User not found");
+      throw new HTTPException(404,{message : "User not found"});
       }
 
       return user;
     } catch (error) {
-      throw new Error("User not found");
+      throw new HTTPException(404,{message : "User not found"});
     }
   }
 
@@ -48,7 +49,7 @@ export class UserService {
         where: { id },
       });
     } catch (error) {
-      throw new Error("User not found");
+      throw new HTTPException(404,{message : "User not found"});
     }
   }
 
@@ -76,7 +77,7 @@ export class UserService {
 
       return updatedUser;
     } catch (error) {
-      throw new Error("User not found or update failed");
+      throw new HTTPException(400,{message : "User not found or update failed"});
     }
   }
 }

@@ -1,0 +1,29 @@
+### Variables
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+
+### Create User (Success Response)
+POST {{baseUrl}}/api/auth/register
+Content-Type: {{contentType}}
+
+{
+  "name": "wafi",
+  "email": "wafi@example.com",
+    "username" : "wafi",
+    "password" : "Admin1234"
+}
+
+### Create User (Success Response)
+POST {{baseUrl}}/api/auth/login
+Content-Type: {{contentType}}
+
+{
+    "username" : "wafi",
+    "password" : "Admin1234"
+}
+
+
+### Create User (Success Response)
+GET  {{baseUrl}}/api/auth/me
+Cookie : tapaksuciaccess=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImNtZHVjNnlqNDAwMDRhODAyemQ5d3Q0cm0iLCJ1c2VybmFtZSI6IndhZmkiLCJlbWFpbCI6IndhZmlAZXhhbXBsZS5jb20ifQ.PD1C4IWVuLUAqBZEopZDzXZznhTiRQGM2A3Jz_uFk4M; Max-Age=604800; Path=/; HttpOnly; SameSite=Lax
